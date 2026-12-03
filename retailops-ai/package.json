@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "day1": "tsx src/day1-hello-llm.ts"
+    "day1": "tsx src/day1-hello-llm.ts",
+    "day2": "tsx src/day2-function-calling.ts"
   },
   "keywords": [],
   "author": "",

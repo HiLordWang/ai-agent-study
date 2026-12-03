@@ -57,6 +57,7 @@ async function runNonStreaming() {
 
   const elapsed = Date.now() - start;
   const choice = response.choices[0];
+  console.log(response);
 
   console.log("模型回复：\n" + (choice?.message?.content ?? "(空响应)"));
   console.log("\n--- 工程观测指标 ---");
@@ -80,7 +81,9 @@ async function runStreaming() {
 
   const stream = await client.chat.completions.create({
     model: env.LLM_MODEL,
-    temperature: 0.2,
+    temperature: 0.2, // temperature=0.2 是大语言模型 API 调用中的一个采样参数，用于控制模型生成文本时的随机性与确定性程度。其取值范围通常为 0~2（部分模型为 0~1），数值越低，输出越稳定、可复现；数值越高，输出越多样、富有创造性。
+    // top_p: 0.95,
+    // top_p=0.95 是大语言模型 API 调用中的一个采样参数，用于控制模型生成文本时的随机性与确定性程度。其取值范围通常为 0~1，数值越高，输出越多样、富有创造性。
     stream: true,
     stream_options: { include_usage: true }, // 部分兼容端点支持在最后一个 chunk 返回 usage
     messages: [
@@ -100,6 +103,9 @@ async function runStreaming() {
       }
       process.stdout.write(delta);
     }
+    // 流式调用下，最后一个 chunk 会包含 usage 信息
+    // 其他 chunk 只能包含 delta 内容，不包含 usage 信息
+    console.log(chunk.usage);
     if (chunk.usage) {
       finalUsage = chunk.usage;
     }
@@ -109,7 +115,8 @@ async function runStreaming() {
   console.log("\n\n--- 工程观测指标 ---");
   console.log(`首字延迟 (TTFT): ${firstTokenTime ?? "N/A"} ms`);
   console.log(`总耗时: ${totalElapsed} ms`);
-  if (finalUsage) {
+  // guaranteed  guaranteed 是 guarantee 的过去式和过去分词，也常作形容词，表示已被保证、确保会实现，或肯定会发生。作动词时可译为“保证、担保了”，作形容词时则常译为“有保证的、稳妥的”。
+  if (finalUsage) {  
     console.log(
       `Token 消耗: prompt=${finalUsage.prompt_tokens}, completion=${finalUsage.completion_tokens}, total=${finalUsage.total_tokens}`
     );
