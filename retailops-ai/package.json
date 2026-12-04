@@ -6,7 +6,10 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "day1": "tsx src/day1-hello-llm.ts",
-    "day2": "tsx src/day2-function-calling.ts"
+    "day2": "tsx src/day2-function-calling.ts",
+    "day3": "tsx src/day3-react-loop.ts",
+    "day4": "tsx src/day4-error-recovery.ts",
+    "day5": "tsx src/day5-structured-outputs.ts"
   },
   "keywords": [],
   "author": "",

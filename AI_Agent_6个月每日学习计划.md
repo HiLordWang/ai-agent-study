@@ -52,10 +52,10 @@
 > **阶段目标**：零语法阻力吃透 Function Calling、ReAct 循环、Context Engineering、MCP 协议与 Skill 编排。
 
 #### 第 1 周：原生 API、结构化输出与 ReAct 循环
-- [ ] **Day 1（周一）**：初始化 Git 仓库 `retailops-ai`，搭建 Node.js + TS + `tsx` + `zod` 开发环境；申请并配置 LLM API Key（OpenAI / DeepSeek / Gemini 任选），跑通首次非流式/流式原生 API 调用。
-- [ ] **Day 2（周二）**：研读官方 Function Calling（Tool Use）文档；用 Zod 定义 2 个本地 Mock 工具的 JSON Schema（如 `getInventory`、`getOrderStatus`），实现单次工具调用触发与解析。
-- [ ] **Day 3（周三）**：实现完整的 **ReAct `while` 循环**（LLM 决定调工具 → 本地执行 → 拼装 `tool` 角色消息回传 → 循环直至输出最终答案），设置最大步数 `maxSteps` 防止死循环。
-- [ ] **Day 4（周四）**：处理工具执行异常（参数校验失败、超时、业务报错），将结构化错误信息喂回给 LLM 让其自我修正重试。
+- [x] **Day 1（周一）**：初始化 Git 仓库 `retailops-ai`，搭建 Node.js + TS + `tsx` + `zod` 开发环境；申请并配置 LLM API Key（OpenAI / DeepSeek / Gemini 任选），跑通首次非流式/流式原生 API 调用。
+- [x] **Day 2（周二）**：研读官方 Function Calling（Tool Use）文档；用 Zod 定义 2 个本地 Mock 工具的 JSON Schema（如 `getInventory`、`getOrderStatus`），实现单次工具调用触发与解析。
+- [x] **Day 3（周三）**：实现完整的 **ReAct `while` 循环**（LLM 决定调工具 → 本地执行 → 拼装 `tool` 角色消息回传 → 循环直至输出最终答案），设置最大步数 `maxSteps` 防止死循环。
+- [x] **Day 4（周四）**：处理工具执行异常（参数校验失败、超时、业务报错），将结构化错误信息喂回给 LLM 让其自我修正重试。
 - [ ] **Day 5（周五）**：学习 Structured Outputs（结构化输出），用 Zod 强制 LLM 输出标准 JSON 业务工单对象，验证非法字段拦截。
 - [ ] **Day 6（周六·实战）**：把本周代码封装成一个交互式终端 **ReAct Agent CLI**（支持多轮对话、打印每一步 Thought/Tool Call/Observation 日志、统计单次请求耗时与 Token）。
 - [ ] **Day 7（周日·复盘）**：补齐未完项；梳理一份《Function Calling 底层通信时序图》放入仓库 `docs/`；推送 Week 1 代码。
